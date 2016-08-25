@@ -10,6 +10,9 @@ import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.WritableMap;
 
 import java.io.IOException;
+import java.net.CookieHandler;
+import java.net.CookieManager;
+import java.net.CookiePolicy;
 import java.net.URISyntaxException;
 import java.net.URI;
 import java.util.Collections;
@@ -20,11 +23,12 @@ import java.util.Map;
 
 public class CookieManagerModule extends ReactContextBaseJavaModule {
 
-    private ForwardingCookieHandler cookieHandler;
+    private CookieHandler cookieHandler;
 
     public CookieManagerModule(ReactApplicationContext context) {
         super(context);
-        this.cookieHandler = new ForwardingCookieHandler(context);
+        CookieManager cmrCookieMan = new CookieManager(new MyCookieStore(this.getReactApplicationContext()), CookiePolicy.ACCEPT_ALL);
+        this.cookieHandler.setDefault(cmrCookieMan);
     }
 
     public String getName() {
@@ -71,12 +75,13 @@ public class CookieManagerModule extends ReactContextBaseJavaModule {
         callback.invoke(null, map);
     }
 
-    @ReactMethod
+    /*@ReactMethod
     public void clearAll(final Callback callback) {
         this.cookieHandler.clearCookies(new Callback() {
             public void invoke(Object... args) {
                 callback.invoke(null, null);
             }
         });
-    }
+    }*/
 }
+
