@@ -2,6 +2,9 @@
   Set-Cookie returned from fetch() are comma joined in one string.
   Some cookies parameters like expires include commas as well.
   This function split string containg multiple cookies into array of single cookie strings
+
+  Based on: https://github.com/google/j2objc/commit/16820fdbc8f76ca0c33472810ce0cb03d20efe25
+  Credits to: https://github.com/tomball
 */
 
 function splitCookiesString(cookiesString) {
