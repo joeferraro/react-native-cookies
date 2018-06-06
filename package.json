@@ -17,7 +17,8 @@
     "author": "@joeferraro",
     "license": "MIT",
     "dependencies": {
-        "invariant": "^2.1.0"
+        "invariant": "^2.1.0",
+        "set-cookie-parser": "^2.1.2"
     },
     "devDependencies": {
         "jest": "~23.1.0"

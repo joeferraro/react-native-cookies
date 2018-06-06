@@ -1,11 +1,12 @@
 const CookieSplitter = require('../CookieSplitter');
 const splitCookiesString = CookieSplitter.splitCookiesString;
+const cookiesFromString = CookieSplitter.cookiesFromString;
 
 const array = ['a', 'b'];
 
 const cookieNoParams = 'sessionid=6ky4pkr7qoi4me7rwleyvxjove25huef';
 const cookieWithParams = `${cookieNoParams}; HttpOnly; Path=/`;
-const cookieWithExpires = 'cid=70125eaa-399a-41b2-b235-8a5092042dba; expires=Thu, 04-Jun-2020 12:17:56 GMT; Max-Age=63072000; Path=/';
+const cookieWithExpires = 'cid=70125eaa-399a-41b2-b235-8a5092042dba; expires=Thu, 04-Jun-2020 12:17:56 GMT; Max-Age=63072000; Path=/; HttpOnly; Secure';
 const cookieWithExpiresAtEnd = 'client_id=70125eaa-399a-41b2-b235-8a5092042dba; Max-Age=63072000; Path=/; expires=Thu, 04-Jun-2020 12:17:56 GMT';
 
 const firstWithParamSecondNoParam = `${cookieWithParams}, ${cookieNoParams}`;
@@ -143,5 +144,18 @@ describe('COOKIE SPLITTER', () => {
         cookieWithExpiresAtEnd,
         cookieWithExpiresAtEnd,
       ]));
+  });
+
+  test('Cookie parsing', async () => {
+    expect(cookiesFromString(cookieWithExpires))
+      .toEqual(expect.arrayContaining([{
+        name: 'cid',
+        value: '70125eaa-399a-41b2-b235-8a5092042dba',
+        expiration: new Date('Thu, 04-Jun-2020 12:17:56 GMT'),
+        maxAge: 63072000,
+        path: '/',
+        httpOnly: true,
+        secure: true,
+      }]));
   });
 });

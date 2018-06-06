@@ -7,6 +7,8 @@
   Credits to: https://github.com/tomball
 */
 
+const SetCookieParser = require('set-cookie-parser');
+
 function splitCookiesString(cookiesString) {
   if (Array.isArray(cookiesString)) {
     return cookiesString;
@@ -82,6 +84,27 @@ function splitCookiesString(cookiesString) {
   return cookiesStrings;
 }
 
+function cookiesFromString(cookiesString) {
+    const cookiesStringsArray = splitCookiesString(cookiesString);
+
+    const parsedCookies = SetCookieParser.parse(cookiesStringsArray);
+
+    // set-cookie-parser has a little different keys for cookie parameters than react-native-cookies
+    // e.g. expires <-> expiration
+    // we map cookie objects
+    const cookies = parsedCookies.map((cookie) => {
+        const { expires, ...other } = cookie;
+
+        return {
+            ...other,
+            expiration: new Date(expires),
+        };
+    });
+
+    return cookies;
+}
+
 module.exports = {
     splitCookiesString,
+    cookiesFromString,
 }
