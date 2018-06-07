@@ -97,10 +97,10 @@ CookieManager.set({
 });
 
 // Set cookies from a response header
-// This allows you to put the full string provided by a server's Set-Cookie 
+// This allows you to put the full string provided by a server's Set-Cookie
 // response header directly into the cookie store.
 CookieManager.setFromResponse(
-  'http://example.com', 
+  'http://example.com',
   'user_session=abcdefg; path=/; expires=Thu, 1 Jan 2030 00:00:00 -0000; secure; HttpOnly')
     .then((res) => {
       // `res` will be true or false depending on success.
@@ -130,6 +130,11 @@ CookieManager.clearByName('cookie_name')
   .then((res) => {
     console.log('CookieManager.clearByName =>', res);
   });
+
+// splits string with comma separated multiple cookies
+// e.g. returned by RN fetch() in Set-Cookie header value
+// returns array of strings per cookie
+CookieManager.splitCookiesString('cookies_string');
 
 ```
 

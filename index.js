@@ -1,5 +1,9 @@
 import React from 'react';
 import { NativeModules, Platform } from 'react-native';
+
+const CookieSplitter = require('./utils/CookieSplitter');
+const splitCookiesString = CookieSplitter.splitCookiesString;
+
 const invariant = require('invariant');
 const RNCookieManagerIOS = NativeModules.RNCookieManagerIOS;
 const RNCookieManagerAndroid = NativeModules.RNCookieManagerAndroid;
@@ -28,7 +32,9 @@ const functions = [
     'clearByName'
 ];
 
-module.exports = {}
+module.exports = {
+    splitCookiesString,
+}
 for (var i = 0; i < functions.length; i++) {
     module.exports[functions[i]] = CookieManager[functions[i]];
 }
