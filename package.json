@@ -12,6 +12,10 @@
     ],
     "main": "index.js",
     "author": "@joeferraro",
+    "repository": {
+        "type": "git",
+        "url": "git@github.com:joeferraro/react-native-cookies.git"
+    },
     "license": "MIT",
     "dependencies": {
         "invariant": "^2.1.0"
